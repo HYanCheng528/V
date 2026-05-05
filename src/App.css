@@ -1,0 +1,1118 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f6f5;
+  color: #17201d;
+  margin: 0;
+}
+
+.app {
+  display: grid;
+  gap: 14px;
+  margin: 0 auto;
+  max-width: 1760px;
+  min-height: 100vh;
+  padding: 18px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  color: #17201d;
+  font-size: 28px;
+  font-weight: 780;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+h2 {
+  color: #17201d;
+  font-size: 16px;
+  font-weight: 760;
+  letter-spacing: 0;
+}
+
+h3 {
+  color: #17201d;
+  font-size: 15px;
+  font-weight: 740;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  color: #60706a;
+  font-size: 12px;
+  font-weight: 740;
+  letter-spacing: 0;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.topbar {
+  align-items: flex-end;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.topActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.metric,
+.panel,
+.statusTile,
+.message {
+  background: #ffffff;
+  border: 1px solid #dfe5e1;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(29, 43, 36, 0.05);
+}
+
+.metric {
+  min-width: 74px;
+  padding: 7px 9px;
+}
+
+.metric span,
+.statusTile span,
+label,
+.fact span,
+.readinessCard span,
+.latencyBoard span,
+.timelineItem time,
+.historyTable th,
+.panelHeader p {
+  color: #69756f;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.metric strong {
+  color: #17201d;
+  display: block;
+  font-size: 16px;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.metric.ok strong,
+.statusTile.ok svg,
+.readinessCard.ok strong {
+  color: #0f7b55;
+}
+
+.metric.warn strong,
+.statusTile.warn svg,
+.readinessCard.warn strong {
+  color: #a85c00;
+}
+
+.statusTile.danger svg,
+.readinessCard.danger strong,
+.dangerButton,
+.errorText {
+  color: #b42318;
+}
+
+button {
+  align-items: center;
+  background: #f7f9f8;
+  border: 1px solid #cbd5d0;
+  border-radius: 7px;
+  color: #17201d;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 720;
+  gap: 7px;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+button:hover:not(:disabled) {
+  border-color: #8ea19a;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.primaryButton {
+  background: #116b51;
+  border-color: #116b51;
+  color: #ffffff;
+}
+
+.warningButton {
+  background: #fff4dd;
+  border-color: #f5dfaa;
+  color: #955300;
+}
+
+.fullButton {
+  width: 100%;
+}
+
+.message {
+  color: #17201d;
+  padding: 10px 12px;
+}
+
+.statusStrip {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.statusTile {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 20px auto 1fr;
+  min-height: 50px;
+  padding: 10px 12px;
+}
+
+.statusTile strong {
+  color: #17201d;
+  font-size: 13px;
+  justify-self: end;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.statusTile.muted svg {
+  color: #69756f;
+}
+
+.consoleGrid {
+  align-items: start;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 330px minmax(520px, 1fr) 420px;
+}
+
+.consoleGrid.tasksCollapsed {
+  grid-template-columns: 72px minmax(640px, 1fr) 420px;
+}
+
+.consoleGrid.eventsCollapsed {
+  grid-template-columns: 330px minmax(640px, 1fr) 72px;
+}
+
+.consoleGrid.tasksCollapsed.eventsCollapsed {
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 14px;
+}
+
+.panelHeader {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.compactHeader {
+  margin-bottom: 10px;
+}
+
+.headerButtons,
+.consolePrimaryActions,
+.secondaryActions,
+.tableActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.taskSidebar,
+.eventTimeline {
+  max-height: calc(100vh - 180px);
+  overflow: auto;
+  position: sticky;
+  top: 12px;
+}
+
+.collapsedPanel {
+  align-items: center;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  min-height: 180px;
+  overflow: hidden;
+  padding: 10px 8px;
+}
+
+.collapsedPanel button {
+  flex-direction: column;
+  gap: 6px;
+  min-height: 88px;
+  padding: 8px 6px;
+  white-space: normal;
+  writing-mode: vertical-rl;
+}
+
+.collapsedPanel button svg {
+  transform: rotate(90deg);
+}
+
+.collapsedPanel strong {
+  align-items: center;
+  background: #f3f6f4;
+  border: 1px solid #e0e7e3;
+  border-radius: 999px;
+  color: #60706a;
+  display: inline-flex;
+  font-size: 12px;
+  height: 26px;
+  justify-content: center;
+  min-width: 26px;
+  padding: 0 7px;
+}
+
+.taskRows {
+  display: grid;
+  gap: 7px;
+}
+
+.taskRow {
+  align-items: center;
+  background: #fbfcfb;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  justify-content: stretch;
+  min-height: 50px;
+  padding: 8px;
+  text-align: left;
+  white-space: normal;
+  width: 100%;
+}
+
+.taskRow.selected {
+  background: #eef7f2;
+  border-color: #b9dcc9;
+}
+
+.taskRow span:nth-child(2) {
+  min-width: 0;
+}
+
+.taskRow strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.taskRow small,
+.historyTable small,
+.consoleHeader p,
+.timelineItem small {
+  color: #69756f;
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.taskRow em {
+  color: #60706a;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 760;
+}
+
+.statusDot {
+  border-radius: 999px;
+  display: block;
+  height: 9px;
+  width: 9px;
+}
+
+.statusDot.ok {
+  background: #0f7b55;
+}
+
+.statusDot.warn {
+  background: #cf7a00;
+}
+
+.statusDot.danger {
+  background: #b42318;
+}
+
+.statusDot.muted {
+  background: #9aa6a0;
+}
+
+.statusBadge {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 760;
+  gap: 5px;
+  min-height: 24px;
+  padding: 3px 8px;
+}
+
+.statusBadge.armed,
+.statusBadge.triggered,
+.statusBadge.selling {
+  background: #e9f6ef;
+  color: #0f7b55;
+}
+
+.statusBadge.paused,
+.statusBadge.dry_run_complete {
+  background: #fff4dd;
+  color: #955300;
+}
+
+.statusBadge.sold {
+  background: #e4f7fb;
+  color: #006d7c;
+}
+
+.statusBadge.failed {
+  background: #fdebea;
+  color: #b42318;
+}
+
+.createForm {
+  border-top: 1px solid #e4e9e6;
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.createForm label,
+.authCard label {
+  display: grid;
+  gap: 7px;
+}
+
+.createPanel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.createTaskForm {
+  display: grid;
+  gap: 0;
+}
+
+.createHero {
+  align-items: center;
+  border-bottom: 1px solid #e4e9e6;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.createHero p,
+.createSectionHeader p,
+.formField small,
+.toggleCard small,
+.createFooter span {
+  color: #69756f;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.createSection {
+  border-bottom: 1px solid #edf1ee;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.createSectionHeader {
+  align-items: flex-start;
+  display: flex;
+  gap: 10px;
+}
+
+.createSectionHeader > span {
+  align-items: center;
+  background: #e9f6ef;
+  border: 1px solid #cae6d8;
+  border-radius: 999px;
+  color: #0f7b55;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 780;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+
+.createGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.createGrid.twoColumn {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.formField {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.formField > span {
+  color: #4e5d57;
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.formField small {
+  display: block;
+}
+
+.addressInput {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.inputWithAction {
+  align-items: stretch;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.inputWithAction button {
+  min-width: 72px;
+}
+
+.toggleCard {
+  align-items: flex-start;
+  background: #f8faf8;
+  border: 1px solid #e4e9e6;
+  border-radius: 8px;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+}
+
+.toggleCard input {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  min-height: auto;
+  width: 16px;
+}
+
+.toggleCard strong {
+  color: #17201d;
+  display: block;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.splitSetting,
+.splitControl {
+  align-items: center;
+  background: #fbfcfb;
+  border: 1px solid #e4e9e6;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+}
+
+.splitSetting {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 360px);
+  padding: 10px;
+}
+
+.splitSetting strong,
+.splitControl strong {
+  color: #17201d;
+  display: block;
+  font-size: 13px;
+}
+
+.splitSetting small,
+.splitControl small {
+  color: #69756f;
+  display: block;
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.rangeRow {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 76px;
+}
+
+.rangeRow input[type='range'] {
+  min-height: auto;
+  padding: 0;
+}
+
+.splitControl {
+  grid-template-columns: minmax(0, 1fr) 88px repeat(3, auto);
+  margin-bottom: 12px;
+  padding: 10px;
+}
+
+.gasControl {
+  grid-template-columns: minmax(0, 1fr) 88px auto;
+}
+
+.createFooter {
+  align-items: center;
+  background: #fbfcfb;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 14px 16px;
+}
+
+.createFooter strong {
+  color: #17201d;
+  display: block;
+  font-size: 13px;
+}
+
+.fieldGrid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+input,
+textarea {
+  background: #fbfcfb;
+  border: 1px solid #cbd5d0;
+  border-radius: 7px;
+  color: #17201d;
+  font: inherit;
+  font-size: 13px;
+  min-height: 36px;
+  outline: none;
+  padding: 7px 9px;
+  width: 100%;
+}
+
+textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #20745a;
+  box-shadow: 0 0 0 3px rgba(32, 116, 90, 0.13);
+}
+
+.toggleField {
+  align-items: center;
+  display: flex !important;
+  gap: 9px !important;
+}
+
+.toggleField input {
+  flex: 0 0 auto;
+  min-height: auto;
+  width: 16px;
+}
+
+.toggleField span {
+  color: #17201d;
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.consoleHeader {
+  align-items: flex-start;
+  border-bottom: 1px solid #e4e9e6;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  margin: -2px 0 14px;
+  padding-bottom: 12px;
+}
+
+.titleLine {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modePill {
+  background: #fff4dd;
+  border: 1px solid #f5dfaa;
+  border-radius: 999px;
+  color: #955300;
+  font-size: 12px;
+  font-weight: 760;
+  padding: 3px 8px;
+}
+
+.readinessGrid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+
+.readinessCard {
+  background: #f8faf8;
+  border: 1px solid #e4e9e6;
+  border-radius: 8px;
+  min-height: 64px;
+  padding: 10px;
+}
+
+.readinessCard strong {
+  color: #17201d;
+  display: block;
+  font-size: 18px;
+  line-height: 1.1;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+
+.factGrid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+
+.fact {
+  min-width: 0;
+}
+
+.fact strong {
+  color: #17201d;
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.metricBlock {
+  margin-bottom: 12px;
+}
+
+.metricBlockHeader {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.metricBlockHeader h3 {
+  color: #17201d;
+  font-size: 14px;
+  margin: 0;
+}
+
+.metricBlockHeader span {
+  color: #8a4b00;
+  font-size: 12px;
+}
+
+.latencyBoard {
+  background: #f8faf8;
+  border: 1px solid #e4e9e6;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 10px;
+}
+
+.latencyBoard strong {
+  color: #17201d;
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.sellLegTable {
+  background: #f8faf8;
+  border: 1px solid #e4e9e6;
+  border-radius: 8px;
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.sellLegTable > div {
+  align-items: center;
+  background: #fbfcfb;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 96px 72px minmax(120px, 1fr) minmax(160px, 1.1fr) auto;
+  padding: 8px 10px;
+}
+
+.sellLegTable span {
+  color: #4e5d57;
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.sellLegTable strong,
+.sellLegTable em,
+.sellLegTable small {
+  color: #17201d;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.sellLegTable button {
+  min-height: 30px;
+  padding: 5px 8px;
+}
+
+.legTimelineGrid {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.legTimelineCard {
+  min-width: 0;
+}
+
+.errorText,
+.approvalNotice {
+  border-radius: 7px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding: 9px 10px;
+}
+
+.errorText {
+  background: #fff7f6;
+  border: 1px solid #ffd7d2;
+}
+
+.approvalNotice {
+  align-items: flex-start;
+  background: #f8faf8;
+  border: 1px solid #e0e7e3;
+  color: #60706a;
+  display: grid;
+  gap: 9px;
+  grid-template-columns: 18px 1fr;
+}
+
+.approvalNotice svg {
+  color: #20745a;
+  margin-top: 1px;
+}
+
+.approvalNotice strong {
+  color: #17201d;
+  display: block;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.approvalNotice p {
+  color: #60706a;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.approvalNotice.urgent {
+  background: #fff7f6;
+  border-color: #ffd7d2;
+}
+
+.approvalNotice.urgent svg,
+.approvalNotice.urgent strong {
+  color: #b42318;
+}
+
+.timelineList {
+  display: grid;
+  gap: 1px;
+}
+
+.timelineItem {
+  background: #fbfcfb;
+  display: grid;
+  gap: 9px;
+  grid-template-columns: 12px 72px 1fr;
+  padding: 9px 6px;
+}
+
+.timelineDot {
+  border-radius: 999px;
+  height: 8px;
+  margin-top: 7px;
+  width: 8px;
+}
+
+.timelineItem.ok .timelineDot {
+  background: #0f7b55;
+}
+
+.timelineItem.warn .timelineDot {
+  background: #cf7a00;
+}
+
+.timelineItem.danger .timelineDot {
+  background: #b42318;
+}
+
+.timelineItem.muted .timelineDot {
+  background: #9aa6a0;
+}
+
+.timelineItem strong {
+  color: #17201d;
+  display: block;
+  font-size: 13px;
+}
+
+.timelineItem p {
+  color: #25312d;
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.historyPanel,
+.failurePanel {
+  overflow: hidden;
+}
+
+.historyTableWrap {
+  overflow-x: auto;
+}
+
+.historyTable {
+  border-collapse: collapse;
+  min-width: 1120px;
+  width: 100%;
+}
+
+.historyTable th,
+.historyTable td {
+  border-top: 1px solid #e4e9e6;
+  padding: 9px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.historyTable th {
+  background: #f8faf8;
+}
+
+.historyTable td {
+  color: #17201d;
+  font-size: 13px;
+}
+
+.historyTable td:nth-child(5),
+.historyTable td:nth-child(6),
+.historyTable td:nth-child(7),
+.historyTable td:nth-child(8),
+.historyTable td:nth-child(9) {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.failureList {
+  display: grid;
+  gap: 7px;
+}
+
+.failureRow {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 18px 80px 1fr;
+  text-align: left;
+  white-space: normal;
+  width: 100%;
+}
+
+.failureRow strong {
+  color: #b42318;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.emptyState {
+  align-items: center;
+  background: #f8faf8;
+  border: 1px dashed #cbd5d0;
+  border-radius: 8px;
+  color: #69756f;
+  display: flex;
+  min-height: 140px;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+}
+
+.emptyState.compact {
+  min-height: 70px;
+}
+
+.authShell {
+  align-items: center;
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  padding: 20px;
+}
+
+.authCard {
+  background: #ffffff;
+  border: 1px solid #dfe5e1;
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgba(29, 43, 36, 0.1);
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+  padding: 24px;
+  width: 100%;
+}
+
+.authIcon {
+  align-items: center;
+  background: #e9f6ef;
+  border-radius: 8px;
+  color: #0f7b55;
+  display: flex;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.authMessage {
+  color: #b42318;
+  font-size: 13px;
+}
+
+@media (max-width: 1280px) {
+  .consoleGrid {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .consoleGrid.tasksCollapsed,
+  .consoleGrid.eventsCollapsed,
+  .consoleGrid.tasksCollapsed.eventsCollapsed {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .eventTimeline {
+    grid-column: 1 / -1;
+    max-height: none;
+    position: static;
+  }
+
+  .statusStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    padding: 12px;
+  }
+
+  .topbar,
+  .consoleHeader,
+  .createHero,
+  .createFooter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .topActions {
+    justify-content: flex-start;
+  }
+
+  .consoleGrid,
+  .consoleGrid.tasksCollapsed,
+  .consoleGrid.eventsCollapsed,
+  .consoleGrid.tasksCollapsed.eventsCollapsed,
+  .statusStrip,
+  .readinessGrid,
+  .factGrid,
+  .latencyBoard,
+  .createGrid,
+  .createGrid.twoColumn,
+  .splitSetting,
+  .splitControl,
+  .sellLegTable > div {
+    grid-template-columns: 1fr;
+  }
+
+  .taskSidebar {
+    max-height: none;
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  h1 {
+    font-size: 23px;
+  }
+
+  .fieldGrid,
+  .taskRow,
+  .timelineItem,
+  .failureRow {
+    grid-template-columns: 1fr;
+  }
+
+  .statusTile {
+    grid-template-columns: 20px 1fr;
+  }
+
+  .statusTile strong {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
